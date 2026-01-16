@@ -806,11 +806,11 @@ namespace Oxide.Plugins
         {
             if (configData.PluginsCommands.RadarLog)
             {
-                AdminRadarLogging(player);
+                AdminRadarLogging(player, false);
             }
         }
 
-        private void OnRadarDeactivated(BasePlayer player) => AdminRadarLogging(player);
+        private void OnRadarDeactivated(BasePlayer player) => AdminRadarLogging(player, false);
 
         private void OnVanishReappear(BasePlayer player)
         {
@@ -855,7 +855,7 @@ namespace Oxide.Plugins
                 case "radar":
                     if (configData.PluginsCommands.RadarLog && AdminRadar != null && AdminRadar.IsLoaded && player.IPlayer.HasPermission("adminradar.allowed"))
                     {
-                        AdminRadarLogging(player);
+                        AdminRadarLogging(player, true);
                     }
                     break;
                 case "nightvision":
@@ -1452,15 +1452,15 @@ namespace Oxide.Plugins
 
         #region AdminRadar
 
-        private void AdminRadarLogging(BasePlayer player)
+        private void AdminRadarLogging(BasePlayer player, bool toggle)
         {
             if (AdminRadar.Call<bool>("IsRadar", player.UserIDString))
             {
-                Log(configData.LogFileName, "RadarDisabled", player.displayName, player.UserIDString);
+                Log(configData.LogFileName, toggle ? "RadarDisabled" : "RadarEnabled", player.displayName, player.UserIDString);
             }
             else
             {
-                Log(configData.LogFileName, "RadarEnabled", player.displayName, player.UserIDString);
+                Log(configData.LogFileName, toggle ? "RadarEnabled" : "RadarDisabled", player.displayName, player.UserIDString);
             }
         }
 
